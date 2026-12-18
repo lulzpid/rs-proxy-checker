@@ -1,0 +1,10 @@
+image: alpine/latest
+secrets:
+  - 3784938b-d787-45b4-bee7-10fe8a2229b8 # builds-srt (GitHub mirror SSH key)
+  - c9bef520-481c-4f50-b2bc-854e6c80cf4a # id_ed25519 (sr.ht clone)
+tasks:
+  - mirror: |
+      ssh-keyscan -t ed25519 git.sr.ht github.com >> ~/.ssh/known_hosts 2>/dev/null
+      git clone --bare git@git.sr.ht:~nicoandmee/rs-proxy-checker ~/rs-proxy-checker-mirror
+      cd ~/rs-proxy-checker-mirror
+      git push --mirror git@github.com:lulzpid/rs-proxy-checker.git
