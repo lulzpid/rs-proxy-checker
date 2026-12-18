@@ -1,5 +1,7 @@
 # rs-proxy-checker
 
+![rs-proxy-checker](assets/hero.jpg)
+
 High Performance HTTP(S) Proxy Checker Written in rust
 
 A Rust rewrite of [go-proxy-checker](https://github.com/xxtitan/go-proxy-checker). It checks a list of proxies in parallel. A proxy is valid when a request through it to [httpbin.org/get](https://httpbin.org/get) succeeds and the reported `origin` is the proxy's own address (an anonymous proxy). A proxy that leaks your address, or that exits from a different IP, is invalid.
